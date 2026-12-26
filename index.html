@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d101a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Success Studio</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7f3"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>Success Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#080f0d;--surface:#101c18;--surface2:#16251f;--surface3:#1c3028;--line:#294338;--text:#f2f7f3;--muted:#9db2a6;--accent:#c6a45b;--accent2:#e4c77f;--green:#62d6a0;--red:#ff7e83;--yellow:#f2c56b;--blue:#8db9ff;--radius:22px;--shadow:0 14px 40px #0005}
 *{box-sizing:border-box;margin:0}html{background:var(--bg);scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(ellipse at 90% -10%,#274a382e,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05px;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 104px);max-width:900px;margin:0 auto;-webkit-font-smoothing:antialiased}
@@ -15,6 +15,399 @@ nav{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:0;width:
 @media(min-width:620px){body{padding-left:24px;padding-right:24px}.report-grid{grid-template-columns:repeat(3,1fr)}.report-history .report-mini-grid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{body>*:not(#m){display:none!important}#m{position:static;background:#fff;backdrop-filter:none}#m .card{background:#fff;color:#000}#m button{display:none}}
+
+/* =========================================
+   SUCCESS STUDIO — PREMIUM LIGHT THEME
+   Ivory • Emerald • Champagne Gold
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --surface2: #f0f5ef;
+  --surface3: #e5efe6;
+
+  --line: #dce6dc;
+  --text: #26372d;
+  --muted: #748278;
+
+  --accent: #b18a43;
+  --accent2: #c49b50;
+
+  --green: #168451;
+  --red: #d94d55;
+  --yellow: #b88724;
+  --blue: #477db7;
+
+  --radius: 19px;
+  --shadow: 0 8px 25px rgba(34, 65, 43, .07);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: #f5f7f3 !important;
+  color: var(--text) !important;
+}
+
+.m,
+.report-sub,
+.report-note {
+  color: var(--muted) !important;
+}
+
+.g { color: #168451 !important; }
+.r { color: #d94d55 !important; }
+.y { color: #b88724 !important; }
+.a { color: #477db7 !important; }
+
+/* Main cards */
+
+.card,
+.report-history,
+.ledger,
+.report-metric {
+  background: #ffffff !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Main welcome banners */
+
+.hero,
+.home-welcome,
+.report-head {
+  background: linear-gradient(
+    125deg,
+    #176b46 0%,
+    #145638 55%,
+    #103f2d 100%
+  ) !important;
+
+  border: 1px solid #247b51 !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(20, 86, 56, .15) !important;
+}
+
+.hero .m,
+.home-welcome p,
+.report-sub {
+  color: #e0eee4 !important;
+}
+
+.home-kicker,
+.report-kicker {
+  color: #f0d69b !important;
+}
+
+.home-mark {
+  color: #ffffff24 !important;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+  color: var(--text);
+}
+
+.hero h2,
+.home-welcome h1,
+.report-head .report-title {
+  color: #ffffff !important;
+}
+
+/* Quick action tiles */
+
+.home-action,
+.tile {
+  background: #ffffff !important;
+  color: #26372d !important;
+  border: 1px solid #dce6dc !important;
+  box-shadow: 0 5px 16px rgba(34, 65, 43, .06) !important;
+}
+
+.home-action:active,
+.tile:active {
+  border-color: #168451 !important;
+}
+
+.home-action.home-primary {
+  background: linear-gradient(
+    135deg,
+    #176b46,
+    #104b33
+  ) !important;
+
+  color: #ffffff !important;
+  border-color: #176b46 !important;
+}
+
+.home-primary small {
+  color: #dceee2 !important;
+}
+
+.home-primary .home-icon {
+  background: #ffffff20 !important;
+  color: #f0d69b !important;
+}
+
+.home-icon,
+.tile i {
+  background: #e8f3e9 !important;
+  color: #168451 !important;
+}
+
+.home-arrow {
+  color: #b18a43 !important;
+}
+
+.home-primary .home-arrow {
+  color: #f0d69b !important;
+}
+
+.home-alert {
+  background: #fff8e9 !important;
+  border-color: #ead9ae !important;
+  color: #654d20 !important;
+}
+
+.home-alert small {
+  color: #8c7446 !important;
+}
+
+.home-text-link {
+  color: #168451 !important;
+}
+
+.home-shortcuts button {
+  background: #ffffff !important;
+  color: #26372d !important;
+  border-color: var(--line) !important;
+}
+
+/* Forms and input fields */
+
+label {
+  color: #526358 !important;
+}
+
+input,
+select {
+  background: #ffffff !important;
+  color: #26372d !important;
+  border: 1px solid #d5e1d6 !important;
+  box-shadow: none !important;
+}
+
+input::placeholder {
+  color: #9ba89e !important;
+}
+
+input:focus,
+select:focus {
+  border-color: #168451 !important;
+  box-shadow: 0 0 0 3px #16845118 !important;
+}
+
+input[type=checkbox] {
+  accent-color: #168451 !important;
+}
+
+/* Main buttons */
+
+.btn {
+  background: linear-gradient(
+    135deg,
+    #19774d,
+    #10583a
+  ) !important;
+
+  color: #ffffff !important;
+  border: 1px solid #176b46 !important;
+  box-shadow: 0 5px 14px rgba(22, 105, 67, .16) !important;
+}
+
+.btn:active {
+  filter: brightness(.94);
+}
+
+.sm {
+  background: #eaf3eb !important;
+  color: #176b46 !important;
+  border: 1px solid #d5e5d7 !important;
+}
+
+/* Navigation */
+
+nav {
+  background: rgba(255, 255, 255, .96) !important;
+  border-top: 1px solid #dce6dc !important;
+  box-shadow: 0 -5px 20px rgba(34, 65, 43, .07);
+  backdrop-filter: blur(20px);
+}
+
+nav button {
+  color: #849187 !important;
+}
+
+nav button.on {
+  background: #e7f2e8 !important;
+  color: #176b46 !important;
+  box-shadow: inset 0 0 0 1px #cce2d0 !important;
+}
+
+/* Tabs */
+
+.tabs {
+  background: #eaf0e9 !important;
+  border-color: #dce6dc !important;
+}
+
+.tabs button {
+  color: #748278 !important;
+}
+
+.tabs .on {
+  background: #ffffff !important;
+  color: #176b46 !important;
+  box-shadow: 0 2px 7px rgba(34, 65, 43, .08) !important;
+}
+
+/* Reports */
+
+.report-metric {
+  background: #ffffff !important;
+}
+
+.report-metric .label {
+  color: #748278 !important;
+}
+
+.report-section {
+  color: #176b46 !important;
+}
+
+.report-chip {
+  background: #e8f3e9 !important;
+  color: #176b46 !important;
+}
+
+.report-state {
+  background: #e5f4e9 !important;
+  color: #168451 !important;
+}
+
+.report-secondary {
+  background: #edf4ee !important;
+  color: #176b46 !important;
+  border-color: #d5e5d7 !important;
+  box-shadow: none !important;
+}
+
+.report-empty {
+  background: #ffffff !important;
+  border-color: #cbdacb !important;
+  color: #748278 !important;
+}
+
+.report-divider {
+  border-color: #e1e8e0 !important;
+}
+
+.ledger-row {
+  border-color: #e7ede6 !important;
+}
+
+/* Search and notification cards */
+
+#lst .card {
+  background: #ffffff !important;
+}
+
+#t {
+  background: #176b46 !important;
+  color: #ffffff !important;
+}
+
+#nav {
+  background-color: rgba(255,255,255,.97) !important;
+}
+
+/* Modal and popup */
+
+#m {
+  background: rgba(27, 46, 34, .48) !important;
+  backdrop-filter: blur(7px);
+}
+
+#m .card {
+  background: #ffffff !important;
+  color: #26372d !important;
+  border-color: #dce6dc !important;
+}
+
+/* Notification buttons */
+
+button.card {
+  color: #26372d !important;
+}
+
+/* Back button */
+
+.back {
+  color: #176b46 !important;
+}
+
+/* Status badge */
+
+.b {
+  background: #eaf3eb !important;
+  border-color: #d5e5d7 !important;
+  color: #176b46 !important;
+}
+
+/* Customer profile and session details */
+
+.ledger-title {
+  color: #26372d !important;
+}
+
+.ledger-meta {
+  color: #748278 !important;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 420px) {
+  .home-action {
+    min-height: 138px;
+    padding: 14px;
+  }
+
+  .home-welcome {
+    padding: 23px 19px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-action,
+  .tile,
+  .card {
+    transition: background .2s ease,
+                border-color .2s ease,
+                box-shadow .2s ease;
+  }
+}
+
 </style></head><body>
 <div id="app"></div>
 <nav id="nav"><button data-a="go" data-v="dash">⌂<br>HOME</button><button data-a="go" data-v="sess">▤<br>SESSIONS</button><button data-a="go" data-v="act">＋<br>ACTIONS</button><button id="notifyNav" data-a="go" data-v="notifs">♧<br>ALERTS</button></nav>
