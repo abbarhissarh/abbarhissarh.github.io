@@ -420,10 +420,24 @@ import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,col
 // PASTE YOUR FIREBASE WEB CONFIG HERE
 const cfg={apiKey:"AIzaSyBRYEnYvKKHFfUj-xBTtj9B6TSYQo8zlNY",authDomain:"business-manager-studio.firebaseapp.com",projectId:"business-manager-studio",storageBucket:"business-manager-studio.firebasestorage.app",messagingSenderId:"877761301121",appId:"1:877761301121:web:9d4d4f73e36a5ad26a1b80"};
 
+
 const ok=!cfg.apiKey.startsWith("PASTE");let auth,db;
-if(ok){const app=initializeApp(cfg);auth=getAuth(app);db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+let authReady=Promise.resolve();
+
+if(ok){
+  const app=initializeApp(cfg);
+  auth=getAuth(app);
+  authReady=setPersistence(auth,browserLocalPersistence);
+  db=initializeFirestore(app,{
+    localCache:persistentLocalCache({
+      tabManager:persistentMultipleTabManager()
+    })
+  });
+}
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
 const N=n=>'₦'+Math.round(n||0).toLocaleString();
 const ld=(o=0)=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4-o*864e5).toISOString().slice(0,10);
 const S={u:null,shop:'',role:'',name:'',d:{customers:[],sessions:[],payments:[],expenses:[],staff:[],members:[],blocked:[],packages:[]},pend:{},v:'dash',mode:'in',per:'day',q:'',owe:false,busy:false,unsub:[],loaded:new Set(),reports:[],notifications:[],reportId:''};
@@ -600,8 +614,25 @@ pr:()=>print(),cl:()=>$('m').remove()};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&act[a.dataset.a])act[a.dataset.a](a.dataset)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;act[f.dataset.f](Object.fromEntries(new FormData(f)),f)});
 addEventListener('hashchange',()=>{if(!S.u)render()});document.addEventListener('change',e=>{if(e.target.name!='pkg')return;const p=S.d.packages.find(x=>x.id==e.target.value),f=e.target.form;if(p&&f&&f.total)f.total.value=p.price});document.addEventListener('input',e=>{if(e.target.id!='q')return;S.q=e.target.value;const f={cust:lc,sess:ls}[S.v];if(f)$('lst').innerHTML=f()});addEventListener('online',refresh);addEventListener('offline',refresh);
-if(ok)onAuthStateChanged(auth,u=>{if(S.busy)return;if(u&&!S.u)start(u).catch(e=>toast(msg(e)));if(!u){S.u=null;render()}});
+
+if(ok){
+  authReady.then(()=>{
+    onAuthStateChanged(auth,u=>{
+      if(S.busy)return;
+      if(u&&!S.u)start(u).catch(e=>toast(msg(e)));
+      if(!u){
+        S.u=null;
+        render();
+      }
+    });
+  }).catch(e=>{
+    console.error("Authentication persistence error:",e);
+    toast("Authentication setup failed. Please reload.");
+  });
+}
+
 render();
+
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 // If the app stays open through Sunday morning, check the weekly report time as well.
 setInterval(maybeCreateWeeklyReport,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeCreateWeeklyReport()});
